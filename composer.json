@@ -1,0 +1,10 @@
+{
+  "name": "yourname/room-management",
+  "description": "Website quan ly phong tro (skeleton)",
+  "autoload": {
+    "psr-4": { "App\\": "src/" }
+  },
+  "require": {
+    "vlucas/phpdotenv": "^5.5"
+  }
+}

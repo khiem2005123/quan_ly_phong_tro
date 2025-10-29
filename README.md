@@ -2,11 +2,11 @@
 
 Học kỳ 1, Năm học 2025-2026
 
-**Tên dự án**:
+**Tên dự án**:Quản Lý Phòng Trọ
 
-**MSSV 1**:
+**MSSV 1**:B2306621
 
-**Họ tên SV 1**:
+**Họ tên SV 1**:Lê Hoàng Khiêm
 
 **MSSV 2**:
 
