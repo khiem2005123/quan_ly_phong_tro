@@ -22,4 +22,12 @@ $router->post('/register', [new AuthController(), 'register']);
 $router->get('/login', [new AuthController(), 'loginForm']);
 $router->post('/login', [new AuthController(), 'login']);
 $router->get('/logout', [new AuthController(), 'logout']);
+
+$router->get('/', [new \App\Controller\RoomController(), 'index']);
+$router->get('/rooms/show', [new \App\Controller\RoomController(), 'show']);
+$router->get('/rooms/edit', [new \App\Controller\RoomController(), 'editForm']);
+$router->post('/rooms/update', [new \App\Controller\RoomController(), 'update']);
+$router->post('/rooms/delete', [new \App\Controller\RoomController(), 'destroy']);
+
+
 $router->dispatch();
