@@ -3,18 +3,15 @@ namespace App\Controller;
 use App\Core\View;
 use App\Core\Csrf;
 use App\Model\Room;
-
 class RoomController {
     public function createForm(): void {
         echo View::render('rooms/create');
     }
-
     public function store(): void {
         if (!Csrf::verify($_POST['csrf_token'] ?? null)) {
             http_response_code(403);
             exit('CSRF invalid');
         }
-
         $title = trim($_POST['title']);
         $price = floatval($_POST['price']);
         $imagePath = null;
