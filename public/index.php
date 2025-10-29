@@ -6,7 +6,7 @@ use App\Controller\HomeController;
 use App\Controller\RoomController;
 use Dotenv\Dotenv;
 use App\Controller\AuthController;
-
+use App\Controller\ContractController;
 $dotenv = Dotenv::createImmutable(dirname(__DIR__));
 $dotenv->load();
 
@@ -28,6 +28,10 @@ $router->get('/rooms/show', [new \App\Controller\RoomController(), 'show']);
 $router->get('/rooms/edit', [new \App\Controller\RoomController(), 'editForm']);
 $router->post('/rooms/update', [new \App\Controller\RoomController(), 'update']);
 $router->post('/rooms/delete', [new \App\Controller\RoomController(), 'destroy']);
+
+$router->get('/contracts', [new ContractController(), 'index']);
+$router->get('/contracts/create', [new ContractController(), 'createForm']);
+$router->post('/contracts/store', [new ContractController(), 'store']);
 
 
 $router->dispatch();

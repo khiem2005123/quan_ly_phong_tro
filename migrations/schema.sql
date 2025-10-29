@@ -5,3 +5,32 @@ CREATE TABLE rooms (
   image_path VARCHAR(255),
   created_at TIMESTAMP DEFAULT now()
 );
+-- Người thuê
+CREATE TABLE tenants (
+  id SERIAL PRIMARY KEY,
+  full_name VARCHAR(100) NOT NULL,
+  phone VARCHAR(20),
+  identity_no VARCHAR(20),
+  created_at TIMESTAMP DEFAULT now()
+);
+
+-- Hợp đồng thuê
+CREATE TABLE contracts (
+  id SERIAL PRIMARY KEY,
+  room_id INT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+  tenant_id INT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+  start_date DATE NOT NULL,
+  end_date DATE,
+  rent NUMERIC(12,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+-- Hóa đơn
+CREATE TABLE invoices (
+  id SERIAL PRIMARY KEY,
+  contract_id INT NOT NULL REFERENCES contracts(id) ON DELETE CASCADE,
+  month VARCHAR(10) NOT NULL,
+  amount NUMERIC(12,2) NOT NULL,
+  paid BOOLEAN DEFAULT false,
+  created_at TIMESTAMP DEFAULT now()
+);
